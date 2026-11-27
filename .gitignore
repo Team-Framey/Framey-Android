@@ -1,0 +1,33 @@
+# Gradle
+.gradle
+/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin
+
+# Android Studio
+*.iml
+/.idea/*
+!/.idea/codeStyles
+
+# Local settings and secrets
+local.properties
+keystore.properties
+secrets.properties
+*.jks
+*.keystore
+google-services.json
+
+# Build outputs
+*.apk
+*.aab
+/app/release
+
+# macOS
+.DS_Store
+
+# Claude Code (local only)
+CLAUDE.local.md
+.claude/settings.local.json
+docs/private/
