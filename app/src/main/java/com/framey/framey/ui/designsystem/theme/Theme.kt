@@ -1,4 +1,4 @@
-package com.framey.framey.ui.theme
+package com.framey.framey.ui.designsystem.theme
 
 import android.app.Activity
 import android.os.Build
