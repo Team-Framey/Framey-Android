@@ -1,4 +1,4 @@
-package com.framey.framey.ui.theme
+package com.framey.framey.ui.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
