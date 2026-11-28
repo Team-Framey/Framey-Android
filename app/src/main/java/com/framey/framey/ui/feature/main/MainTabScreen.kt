@@ -1,15 +1,20 @@
 package com.framey.framey.ui.feature.main
 
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.framey.framey.R
+import com.framey.framey.ui.designsystem.component.FrameyBottomNavigation
+import com.framey.framey.ui.designsystem.component.FrameyBottomNavigationItem
 import com.framey.framey.ui.designsystem.theme.FrameyTheme
 import com.framey.framey.ui.feature.home.HomeScreen
 import com.framey.framey.ui.feature.library.LibraryScreen
@@ -25,10 +30,18 @@ fun MainTabScreen(onCreateCollageClick: () -> Unit) {
 
     Scaffold(
         bottomBar = {
-            MainBottomBar(
-                selectedTab = selectedTab,
-                onTabSelected = { tab -> selectedTab = tab }
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding(),
+                contentAlignment = Alignment.Center
+            ) {
+                FrameyBottomNavigation(
+                    items = MainTab.entries,
+                    selectedItem = selectedTab,
+                    onItemSelected = { tab -> selectedTab = tab }
+                )
+            }
         }
     ) { innerPadding ->
         when (selectedTab) {
@@ -36,34 +49,20 @@ fun MainTabScreen(onCreateCollageClick: () -> Unit) {
                 onCreateCollageClick = onCreateCollageClick,
                 contentPadding = innerPadding
             )
-
             MainTab.Library -> LibraryScreen(innerPadding)
             MainTab.Profile -> ProfileScreen(innerPadding)
         }
     }
 }
 
-private enum class MainTab(val label: String, val icon: String) {
-    Home("홈", "\uD83C\uDFE0"),
-    Library("보관함", "\uD83D\uDDBC\uFE0F"),
-    Profile("프로필", "\uD83D\uDC64")
-}
-
-@Composable
-private fun MainBottomBar(
-    selectedTab: MainTab,
-    onTabSelected: (MainTab) -> Unit,
-) {
-    NavigationBar {
-        MainTab.entries.forEach { tab ->
-            NavigationBarItem(
-                selected = selectedTab == tab,
-                onClick = { onTabSelected(tab) },
-                icon = { Text(tab.icon) },
-                label = { Text(tab.label) }
-            )
-        }
-    }
+private enum class MainTab(
+    override val icon: Int,
+    override val selectedIcon: Int,
+    override val label: String
+) : FrameyBottomNavigationItem {
+    Home(R.drawable.ic_bottom_nav_home, R.drawable.ic_bottom_nav_home_selected, "홈"),
+    Library(R.drawable.ic_bottom_nav_library, R.drawable.ic_bottom_nav_library_selected, "보관함"),
+    Profile(R.drawable.ic_bottom_nav_profile, R.drawable.ic_bottom_nav_profile_selected, "프로필"),
 }
 
 @Preview(showBackground = true)
@@ -74,10 +73,3 @@ private fun MainTabScreenPreview() {
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun MainBottomBarPreview() {
-    FrameyTheme {
-        MainBottomBar(selectedTab = MainTab.Library, onTabSelected = {})
-    }
-}
